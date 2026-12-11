@@ -1,0 +1,72 @@
+{
+  "name": "Nodus",
+  "tagline": "All your jobs. One place.",
+  "description": "A lightweight job manager and live process monitor for shared Linux servers.",
+  "release": {
+    "channel": "Alpha",
+    "version": "0.2.0a3",
+    "source_commit": "35dd733b2c9719e62fe981de33cd4e65b6b4f118",
+    "verified_on": "2026-12-10",
+    "note": "The 0.2 rewrite is available from GitHub. PyPI currently serves the incompatible legacy 0.1.1.",
+    "published": false,
+    "pending_version": "0.2.0a2",
+    "tag": null
+  },
+  "requirements": "Linux · Python 3.10+",
+  "install": {
+    "source": "github",
+    "default": "pipx",
+    "methods": [
+      {
+        "id": "pipx",
+        "label": "pipx",
+        "command": "pipx install",
+        "help": "An isolated command-line tool. Your jobs keep the environment you submit them from."
+      },
+      {
+        "id": "uv",
+        "label": "uv",
+        "command": "uv tool install",
+        "help": "An isolated command-line tool, available from any project environment."
+      },
+      {
+        "id": "pip",
+        "label": "pip / venv",
+        "command": "python -m pip install",
+        "github_requirement_prefix": "nodus @ ",
+        "help": "Run inside your project’s virtual environment to use the Python API."
+      }
+    ]
+  },
+  "links": {
+    "github": "https://github.com/manuelblancovalentin/nodus",
+    "docs": "https://github.com/manuelblancovalentin/nodus#readme",
+    "install": "https://github.com/manuelblancovalentin/nodus/blob/main/docs/install.md",
+    "cli": "https://github.com/manuelblancovalentin/nodus/blob/main/man/nodus.1",
+    "python": "https://github.com/manuelblancovalentin/nodus#python-api",
+    "examples": "https://github.com/manuelblancovalentin/nodus/blob/main/docs/demo/project/sweep.toml",
+    "discussions": "https://github.com/manuelblancovalentin/nodus/discussions",
+    "releases": "https://github.com/manuelblancovalentin/nodus/releases",
+    "license": "https://github.com/manuelblancovalentin/nodus/blob/main/LICENSE",
+    "demo_source": "https://github.com/manuelblancovalentin/nodus/blob/main/docs/demo/record.py",
+    "author": "https://www.blancovalentin.me/"
+  },
+  "demo": {
+    "dashboard": {
+      "video_webm": "/assets/nodus/media/dashboard.webm",
+      "video": "/assets/nodus/media/dashboard.mp4",
+      "poster": "/assets/nodus/media/dashboard.webp"
+    },
+    "cli": {
+      "video_webm": "/assets/nodus/media/cli.webm",
+      "video": "/assets/nodus/media/cli.mp4",
+      "poster": "/assets/nodus/media/cli.webp"
+    }
+  },
+  "citation": "@software{blanco_valentin_nodus,\n  author = {Blanco Valentin, Manuel},\n  title = {Nodus: a job manager and process monitor for Linux},\n  url = {https://github.com/manuelblancovalentin/nodus},\n  year = {2026}\n}\n",
+  "docs": {
+    "version": null,
+    "base": null,
+    "versions": []
+  }
+}

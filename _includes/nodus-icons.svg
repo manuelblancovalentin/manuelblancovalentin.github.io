@@ -1,0 +1,14 @@
+<svg class="nd-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="nd-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.55.1.75-.24.75-.54v-2.13c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.97 1.51 3.22.75.1-.72.39-1.22.71-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14A10.6 10.6 0 0 1 12 6.95c.94 0 1.87.13 2.75.37 2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.22-5.09 5.5.4.34.76 1.02.76 2.06v2.3c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></symbol>
+  <symbol id="nd-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/></symbol>
+  <symbol id="nd-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m7 0h5"/></symbol>
+  <symbol id="nd-graph" viewBox="0 0 24 24"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="12" r="3"/><circle cx="5" cy="19" r="3"/><path d="m8 6.5 8 4M8 17.5l8-4"/></symbol>
+  <symbol id="nd-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="nd-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="nd-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></symbol>
+  <symbol id="nd-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="nd-replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 3v8h8"/></symbol>
+  <symbol id="nd-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="nd-book" viewBox="0 0 24 24"><path d="M12 5c-4-3-8-2-10-1v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-2-10 1Zm0 0v15"/></symbol>
+  <symbol id="nd-check" viewBox="0 0 24 24"><path d="m5 12 4 4L20 5"/></symbol>
+</svg>

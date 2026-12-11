@@ -1,0 +1,21 @@
+---
+layout: nodus
+---
+{% assign product = site.data.nodus %}
+<header class="nd-nav"><div class="nd-wrap nd-nav-inner">
+  <a class="nd-brand" href="{{ '/nodus/' | relative_url }}"><img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="36" height="36"><span>nodus<span class="nd-brand-period">.</span></span></a>
+  <span class="nd-docs-heading">Documentation · {{ page.nodus_version }}</span>
+  <a href="{{ product.links.github }}">GitHub</a>
+</div></header>
+<main id="nd-main" class="nd-wrap nd-docs-grid" tabindex="-1">
+  <aside class="nd-docs-sidebar"><nav aria-label="Documentation">{% include nodus-docs-nav.html version=page.nodus_version %}</nav></aside>
+  <div class="nd-docs-body">
+    <details class="nd-docs-mobile-nav"><summary>Browse documentation</summary><nav aria-label="Mobile documentation">{% include nodus-docs-nav.html version=page.nodus_version %}</nav></details>
+    <div class="nd-docs-meta"><a href="{{ '/nodus/' | relative_url }}">Nodus</a> / Documentation
+      <details class="nd-docs-versions"><summary>Version {{ page.nodus_version }}</summary><ul>{% for version in product.docs.versions %}<li><a href="{{ version.base | append: '/overview/' | relative_url }}"{% if version.version == page.nodus_version %} aria-current="true"{% endif %}>{{ version.version }}</a></li>{% endfor %}</ul></details>
+    </div>
+    {% assign primary_source = page.source | first %}
+    <article class="nd-docs-article"><h1{% if page.source.size == 1 and primary_source contains '#' %} id="{{ primary_source | split: '#' | last | escape }}"{% endif %}>{{ page.title }}</h1>{{ content }}</article>
+    <footer class="nd-docs-footer"><p>Documentation for nodus {{ page.nodus_version }}.</p><div>{% for source in page.source %}<a href="{{ source }}">{% if forloop.length > 1 %}Source {{ forloop.index }}{% else %}View source{% endif %}</a>{% endfor %}<a href="{{ '/nodus/docs/latest/' | relative_url }}">Latest documentation</a></div></footer>
+  </div>
+</main>

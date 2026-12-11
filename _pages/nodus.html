@@ -1,0 +1,165 @@
+---
+layout: nodus
+title: All your jobs. One place.
+permalink: /nodus/
+contact_email_role: opensource
+description: A lightweight job manager and live process monitor for shared Linux servers.
+---
+{% assign product = site.data.nodus %}
+<header class="nd-nav">
+  <div class="nd-wrap nd-nav-inner">
+    <a class="nd-brand" href="#nd-main" aria-label="Nodus home">
+      <img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="36" height="36">
+      <span>nodus<span class="nd-brand-period">.</span></span>
+    </a>
+    <nav class="nd-nav-links" aria-label="Nodus navigation">
+      <a href="#demo">The dashboard</a>
+      <a href="#capabilities">Features</a>
+      <a href="{{ product.links.docs }}">Docs</a>
+    </nav>
+    <div class="nd-nav-actions">
+      <a class="nd-github-link" href="{{ product.links.github }}" aria-label="Nodus on GitHub"><svg class="nd-icon"><use href="#nd-github"/></svg><span>GitHub</span></a>
+      <a class="nd-nav-start" href="#get-started">Get started</a>
+    </div>
+  </div>
+</header>
+<main id="nd-main">
+  <section class="nd-hero" aria-labelledby="nd-headline" data-nd-hero>
+    <div class="nd-hero-light" aria-hidden="true"></div>
+    <img class="nd-ghost-mark" src="{{ '/assets/nodus/media/logo-700.webp' | relative_url }}" alt="" width="700" height="700" aria-hidden="true">
+    <svg class="nd-hero-strands" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-nd-strands>
+      <g class="nd-strand-field">
+        <path d="M-100 200C240 40 440 800 1050 340S1460 220 1580 60"/>
+        <path d="M-100 218C230 65 465 785 1050 348S1450 238 1580 80"/>
+        <path d="M-100 237C220 92 490 770 1050 356S1440 258 1580 100"/>
+        <path d="M-100 560C280 730 580 70 1050 365S1400 680 1580 580"/>
+        <path d="M-100 577C290 747 600 90 1050 373S1400 697 1580 598"/>
+        <path d="M-100 594C300 764 620 110 1050 381S1400 714 1580 616"/>
+        <path d="M360-120C780 40 680 730 1060 390S1360 320 1540 400"/>
+        <path d="M380-120C800 40 700 750 1068 390S1380 340 1560 420"/>
+        <path d="M400-120C820 40 720 770 1076 390S1400 360 1580 440"/>
+        <path d="M500 950C700 700 560 240 1030 400S1370 620 1590 760"/>
+        <path d="M520 950C720 720 580 260 1038 408S1390 640 1610 780"/>
+        <path d="M540 950C740 740 600 280 1046 416S1410 660 1630 800"/>
+      </g>
+    </svg>
+    <div class="nd-wrap nd-hero-grid">
+      <div class="nd-hero-copy">
+        <p class="nd-eyebrow nd-enter" style="--nd-delay:80ms">A little order for your long-running work.</p>
+        <h1 id="nd-headline" class="nd-enter" style="--nd-delay:180ms">All your jobs.<br><em>One place.</em></h1>
+        <p class="nd-hero-description nd-enter" style="--nd-delay:300ms">A lightweight job manager and live process monitor for shared Linux servers.</p>
+        <div class="nd-hero-actions nd-enter" style="--nd-delay:420ms">
+          <a class="nd-button nd-button-primary" href="#get-started">Get started</a>
+          <a class="nd-button nd-button-secondary" href="{{ product.links.github }}"><svg class="nd-icon"><use href="#nd-github"/></svg> View on GitHub</a>
+        </div>
+        <p class="nd-hero-meta nd-enter" style="--nd-delay:540ms"><span>No root.</span><span>No daemon.</span><span>Just your terminal.</span></p>
+      </div>
+      <div class="nd-hero-art nd-enter" style="--nd-delay:120ms">
+        <div class="nd-logo-halo" aria-hidden="true"></div>
+        <div class="nd-logo-depth" data-nd-depth>
+          <img class="nd-main-logo" src="{{ '/assets/nodus/media/logo-440.webp' | relative_url }}" srcset="{{ '/assets/nodus/media/logo-440.webp' | relative_url }} 440w, {{ '/assets/nodus/media/logo-700.webp' | relative_url }} 700w" sizes="(max-width: 700px) 230px, 400px" alt="Nodus: colourful teal, navy, orange and red strands woven into a knot" width="700" height="700" fetchpriority="high">
+        </div>
+        <div class="nd-orbit-label nd-orbit-label-a" aria-hidden="true"><span class="nd-state nd-state-success"></span>prep.py <span>done</span></div>
+        <div class="nd-orbit-label nd-orbit-label-b" aria-hidden="true"><span class="nd-state nd-state-running"></span>train.py <span>running</span></div>
+        <div class="nd-orbit-label nd-orbit-label-c" aria-hidden="true"><span class="nd-state nd-state-waiting"></span>report.py <span>waiting</span></div>
+      </div>
+    </div>
+    <div class="nd-wrap nd-hero-bottom">
+      <p><span class="nd-small-knot" aria-hidden="true">⌘</span> CLI <span>·</span> Python API <span>·</span> Live terminal dashboard</p>
+      <a href="#demo">Meet your new command centre</a>
+    </div>
+  </section>
+  <section id="demo" class="nd-demo" aria-labelledby="nd-demo-title">
+    <div class="nd-connection" aria-hidden="true">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="xMidYMid meet"><path class="nd-connector-a" d="M-80 15C130 15 160 50 285 50H400M-80 85C130 85 160 50 285 50H400"/><path class="nd-connector-b" d="M500 50H600C700 50 730 20 1100 20M500 50H600C700 50 730 80 1100 80"/><rect x="400" y="28" width="100" height="44" rx="22"/><text x="450" y="55" text-anchor="middle">nodus</text><circle cx="285" cy="50" r="4"/><circle cx="600" cy="50" r="4"/></svg>
+    </div>
+    <div class="nd-wrap">
+      <div class="nd-section-heading nd-demo-heading">
+        <div><p class="nd-eyebrow">See the whole picture</p><h2 id="nd-demo-title">A busy server.<br><em>A clear head.</em></h2></div>
+        <p>Projects, processes, progress, and the output you need.<br> One view. Right where you already work.</p>
+      </div>
+      <div class="nd-demo-switch" role="group" aria-label="Choose a Nodus recording">
+        <button type="button" class="is-active" data-nd-demo="dashboard" aria-pressed="true"><svg class="nd-icon"><use href="#nd-terminal"/></svg> The dashboard</button>
+        <button type="button" data-nd-demo="cli" aria-pressed="false"><span aria-hidden="true">$</span> The command line</button>
+        <span class="nd-demo-switch-note">Real Nodus. Synthetic workloads.</span>
+      </div>
+      <div class="nd-terminal" data-nd-terminal data-nd-active-demo="dashboard">
+        <div class="nd-terminal-bar"><span class="nd-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-nd-demo-command>nodus watch</span><span class="nd-terminal-platform">Linux / SSH / tmux</span></div>
+        {% for entry in product.demo %}
+          {% assign demo_name = entry[0] %}{% assign demo = entry[1] %}
+          <div class="nd-demo-panel{% if demo_name == 'dashboard' %} is-active{% endif %}" data-nd-panel="{{ demo_name }}"{% unless demo_name == 'dashboard' %} hidden{% endunless %}>
+            <div class="nd-terminal-scroll" tabindex="0" role="region" aria-label="{{ demo_name | capitalize }} recording; scroll horizontally on small screens to inspect the terminal">
+              <video playsinline muted loop preload="none" poster="{{ demo.poster | relative_url }}" tabindex="0" role="button" aria-label="Play {{ demo_name }} animation" aria-describedby="nd-demo-help" data-nd-recording="{{ demo_name }}">
+                <source src="{{ demo.video_webm | relative_url }}" type="video/webm">
+                <source src="{{ demo.video | relative_url }}" type="video/mp4">
+                <p>Your browser does not support this recording. Use the full-size dashboard link below.</p>
+              </video>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="nd-demo-caption"><p id="nd-demo-help">Click or press Space to pause. Switch tabs to restart. On small screens, pan across the terminal.</p><a href="{{ '/assets/nodus/media/dashboard.webp' | relative_url }}" target="_blank" rel="noopener">Open full-size dashboard</a><a href="{{ product.links.demo_source }}">How this was recorded</a></div>
+      <div class="nd-product-proof"><span><svg class="nd-icon"><use href="#nd-check"/></svg> Your shell. Your environments.</span><span><svg class="nd-icon"><use href="#nd-check"/></svg> Works over SSH and tmux.</span><span><svg class="nd-icon"><use href="#nd-check"/></svg> History that stays after the job.</span></div>
+    </div>
+  </section>
+  <section id="capabilities" class="nd-capabilities" aria-labelledby="nd-capabilities-title">
+    <div class="nd-wrap">
+      <div class="nd-section-heading"><div><p class="nd-eyebrow">Less tending. More doing.</p><h2 id="nd-capabilities-title">Keep the work moving.</h2></div><p>For simulations, training runs, design flows,<br>and the other project you left running.</p></div>
+      <div class="nd-feature-grid">
+        <article class="nd-feature nd-feature-wide">
+          <div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-graph"/></svg><h3>Jobs that know what comes next.</h3></div>
+          <p>Chain commands, express conditions, or submit a whole matrix sweep as one flow.</p>
+          <div class="nd-mini-graph" aria-label="Prepare completes, two training jobs run, then a report waits for them"><span class="nd-mini-job done">prep <span>✓</span></span><i></i><div><span class="nd-mini-job">train · 0.1</span><span class="nd-mini-job">train · 0.01</span></div><i></i><span class="nd-mini-job waiting">report</span></div>
+          <code class="nd-feature-command">nodus submit -n train --after prep -- python train.py</code>
+        </article>
+        <article class="nd-feature"><div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-layers"/></svg><h3>A place for every project.</h3></div><p>Projects, nested scopes, and named jobs keep unrelated work from becoming one long list.</p><div class="nd-project-path"><span>@vision</span> / sweep / train</div></article>
+        <article class="nd-feature"><div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-chart"/></svg><h3>Know what each run cost.</h3></div><p>Process trees, CPU and memory usage, and separate CPU time and wall time. Keep the evidence for every attempt.</p><code class="nd-feature-command">nodus stats --by project</code></article>
+        <article class="nd-feature"><div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-clock"/></svg><h3>Share the machine sensibly.</h3></div><p>Slots, priorities, named resources, and time conditions let ready work queue instead of competing all at once.</p><code class="nd-feature-command">nodus slots 4 -p vision</code></article>
+        <article class="nd-feature"><div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-replay"/></svg><h3>A history, not a guessing game.</h3></div><p>Commands, logs, working directories, and Git provenance stay with the job. Rerun individual jobs with a new attempt.</p><code class="nd-feature-command">nodus show @vision/train</code></article>
+        <article class="nd-feature nd-feature-observe"><div class="nd-feature-title"><svg class="nd-icon"><use href="#nd-eye"/></svg><h3>Already running? Just watch.</h3></div><p>Passively observe your existing processes and progress. Observation stays separate from execution and never claims an outcome without evidence.</p><code class="nd-feature-command">nodus adopt PID --name existing-run</code></article>
+      </div>
+      <p class="nd-fine-print">Slots and resource pools are per-user/store. Resource accounting depends on the isolation tier; observed processes use sampled, partial accounting. <a href="{{ product.links.accounting | default: product.links.docs }}">How supervision and accounting work</a></p>
+    </div>
+  </section>
+  <section id="get-started" class="nd-start" aria-labelledby="nd-start-title">
+    <div class="nd-wrap nd-start-grid">
+      <div class="nd-start-intro"><p class="nd-eyebrow">A small tool. A useful habit.</p><h2 id="nd-start-title">Your next job<br> <em>starts here.</em></h2><p>{{ product.requirements }}<br>No root access or always-on service required.</p><span class="nd-release-label">{{ product.release.channel }} · {% unless product.release.published %}GitHub build {% endunless %}{{ product.release.version }}</span><p class="nd-release-note">{{ product.release.note }} <a href="{{ product.links.install }}">Installation details</a>{% if product.links.pypi %} · <a href="{{ product.links.pypi }}">PyPI</a>{% endif %}</p></div>
+      <div class="nd-start-workflow">
+        <div class="nd-install-heading"><h3>Install Nodus</h3><div class="nd-install-switch" role="group" aria-label="Installation method">{% for method in product.install.methods %}<button type="button" data-nd-install="{{ method.id }}" aria-pressed="{% if method.id == product.install.default %}true{% else %}false{% endif %}"{% if method.id == product.install.default %} class="is-active"{% endif %}>{{ method.label }}</button>{% endfor %}</div></div>
+        {% for method in product.install.methods %}
+          <div class="nd-install-panel" data-nd-install-panel="{{ method.id }}"{% unless method.id == product.install.default %} hidden{% endunless %}>
+            <div class="nd-codebox"><pre><code id="nd-install-{{ method.id }}">{{ method.command }} "{% if product.install.source == 'pypi' %}nodus=={{ product.release.version }}{% else %}{{ method.github_requirement_prefix }}git+{{ product.links.github }}@{{ product.release.source_commit }}{% endif %}"</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-install-{{ method.id }}" aria-label="Copy {{ method.label }} installation command"><svg class="nd-icon"><use href="#nd-copy"/></svg></button></div><p class="nd-install-help">{{ method.help }}</p>
+          </div>
+        {% endfor %}
+        <div class="nd-step-heading"><h3>Run a tiny workflow</h3><span>CLI + Python API included</span></div>
+        <div class="nd-codebox nd-workflow-code"><pre><code id="nd-quickstart"><span class="nd-code-comment"># Verify the rewrite, then name and connect two jobs</span>
+nodus --version
+nodus doctor
+nodus submit -n prep -- sh -c 'echo preparing; sleep 2; echo ready'
+nodus submit -n train --after prep -- sh -c 'for i in 1 2 3; do nodus progress $i/3; sleep 1; done; echo trained'
+nodus wait train
+nodus show train
+nodus logs train
+nodus</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-quickstart" aria-label="Copy the quick-start workflow"><svg class="nd-icon"><use href="#nd-copy"/></svg></button></div>
+        <p class="nd-start-footnote">Jobs use the environment you submit from. Run <code>nodus doctor</code> to check your isolation tier and logout-survival settings.</p>
+        <noscript><p>Other installation methods: <a href="{{ product.links.install }}">uv and pip / venv instructions</a>. The displayed command can be selected and copied manually.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="nd-explore" aria-labelledby="nd-explore-title">
+    <div class="nd-wrap"><div class="nd-section-heading"><div><p class="nd-eyebrow">Go a little further</p><h2 id="nd-explore-title">Make it part of your workflow.</h2></div></div>
+      <div class="nd-resource-grid">
+        <a href="{{ product.links.docs }}"><svg class="nd-icon"><use href="#nd-book"/></svg><h3>Documentation</h3><p>The essentials, explained.</p></a>
+        <a href="{{ product.links.cli }}"><svg class="nd-icon"><use href="#nd-terminal"/></svg><h3>CLI reference</h3><p>Every command and option.</p></a>
+        <a href="{{ product.links.python }}"><span class="nd-resource-glyph" aria-hidden="true">{ }</span><h3>Python API</h3><p>Build jobs into your code.</p></a>
+        <a href="{{ product.links.examples }}"><svg class="nd-icon"><use href="#nd-graph"/></svg><h3>Flow example</h3><p>A real parameter sweep.</p></a>
+      </div>
+      <div class="nd-community-links"><a href="{{ product.links.github }}">Source on GitHub</a><a href="{{ product.links.discussions }}">Questions & discussions</a><a href="{{ product.links.releases }}">Releases</a></div>
+    </div>
+  </section>
+</main>
+<footer class="nd-footer">
+  <div class="nd-wrap"><div class="nd-footer-top"><a class="nd-brand" href="#nd-main"><img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="32" height="32"><span>nodus<span class="nd-brand-period">.</span></span></a><p>Independent work. Beautifully connected.</p></div>
+    <div class="nd-footer-bottom"><p>Created by <a href="{{ product.links.author }}">Manuel Blanco Valentin</a> in 2023.<br>Rewritten for the work ahead. <a href="{{ product.links.license }}">MIT licensed.</a></p><details class="nd-citation"><summary>Cite Nodus</summary><div class="nd-citation-content"><div class="nd-codebox"><pre><code id="nd-citation">{{ product.citation | escape }}</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-citation" aria-label="Copy the Nodus BibTeX citation"><svg class="nd-icon"><use href="#nd-copy"/></svg></button></div>{% if product.links.zenodo %}<a href="{{ product.links.zenodo }}">View the archived release on Zenodo</a>{% endif %}</div></details><a href="mailto:{% include contact-email.html %}" title="{{ site.software_support.correspondence_help | escape }}">Project correspondence</a></div>
+  </div>
+</footer>

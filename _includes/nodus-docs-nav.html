@@ -1,0 +1,4 @@
+{% assign documents = site.pages | where: 'nodus_version', include.version | sort: 'nav_order' %}
+<ol class="nd-docs-links">
+  {% for document in documents %}<li><a href="{{ document.url | relative_url }}"{% if page.url == document.url %} aria-current="page"{% endif %}>{{ document.title }}</a></li>{% endfor %}
+</ol>

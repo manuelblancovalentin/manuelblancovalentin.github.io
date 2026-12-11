@@ -3,6 +3,7 @@ layout: archive
 title: "CV"
 permalink: /cv-json/
 author_profile: false
+contact_email_role: professional
 redirect_from:
   - /resume-json
 ---

@@ -1,0 +1,2 @@
+{%- assign contact_role = include.role | default: page.contact_email_role | default: 'general' -%}
+{{- site.email_addresses[contact_role] | default: site.email_addresses.general -}}

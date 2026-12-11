@@ -1,5 +1,6 @@
 # Ignore the contents of the _site directory and other cache directories
 _site/
+__pycache__/
 .sass-cache/
 
 # Ignore the directory for local files during development

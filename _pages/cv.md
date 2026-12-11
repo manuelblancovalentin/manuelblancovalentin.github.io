@@ -3,6 +3,7 @@ layout: cv
 title: "CV"
 permalink: /cv/
 author_profile: true
+contact_email_role: professional
 last_modified: 2026-11-13
 skills:
   - ASIC

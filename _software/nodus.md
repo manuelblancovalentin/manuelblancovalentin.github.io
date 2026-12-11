@@ -1,18 +1,18 @@
 ---
-title: "🧶 Nodus: A lightweight and reusable job manager."
+title: "🧶 Nodus: Job manager & live process monitor"
 collection: software
 category: software
 permalink: /software/nodus
-excerpt: "Lightweight and reusable job manager for complex workflows"
-subtitle: "Reusable workflow and job orchestration"
+excerpt: "Project-oriented job management and live process monitoring for shared Linux servers"
+subtitle: "All your jobs. One place."
 date: 2023-01-01
 technologies: [Python, Machine Learning, Data Analysis]
-card_badges: [Python, Workflow Automation]
+card_badges: [Python, Linux, Workflow Automation]
 github_url: 'https://github.com/manuelblancovalentin/nodus'
-card_image: '/images/nodus-logo.png'
+card_image: '/assets/nodus/media/logo-440.webp'
 card_image_alt: 'Nodus logo'
-description: 'Nodus is a lightweight and reusable job manager designed to streamline the execution of complex workflows.'
-status: 'Completed'
+description: 'A lightweight job manager and live process monitor for shared Linux servers, with a CLI, Python API, and interactive terminal dashboard.'
+status: 'In-progress'
 funding: 'Personal'
 taxonomy:
   discipline: [computer-science]
@@ -20,10 +20,12 @@ taxonomy:
   technology: [python]
   organization: [personal]
   contribution: [lead-development]
-  status: [finalized]
+  status: [ongoing]
 ---
 
-## Nodus: 
+## Nodus
+
+[Explore the official Nodus website](/nodus/)
 
 | Field | Value |
 | --- | --- |
@@ -36,9 +38,11 @@ taxonomy:
 
 ### Project Overview
 
-Nodus is a lightweight and reusable job manager designed to streamline the execution of complex workflows. It provides a simple interface for defining and managing tasks, allowing users to focus on their work without worrying about the underlying infrastructure. Nodus is built with flexibility in mind, making it suitable for a wide range of applications, from data processing to machine learning pipelines.
+Originally created in 2023 and substantially rewritten in 2026, Nodus organizes jobs by project, tracks their processes and resource usage, and preserves execution history and logs. A CLI, Python API, and interactive terminal dashboard support computational work on shared Linux servers without root access or a central daemon.
 
-![Nodus UI](/images/nodus-ui.png)
+The rewrite includes job dependencies and conditions, matrix flows, slots and priorities, scheduling, individual-job reruns, and passive observation of existing processes. {% if site.data.nodus.release.published %}The current public alpha is {{ site.data.nodus.release.version }}; use the pinned installation commands on the product page.{% else %}It is under active development as a 0.2 alpha; the legacy PyPI release is incompatible with it.{% endif %}
+
+See the [product page](/nodus/) for a recorded dashboard demonstration, verified installation commands, and documentation links.
 
 ---
 

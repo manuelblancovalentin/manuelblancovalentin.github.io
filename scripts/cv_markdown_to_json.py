@@ -88,9 +88,8 @@ def extract_author_info(config):
         if author.get('name'):
             author_info['name'] = author.get('name')
         
-        # Add email
-        if author.get('email'):
-            author_info['email'] = author.get('email')
+        # Professional CV contact comes from the canonical address policy.
+        author_info['email'] = config.get('email_addresses', {}).get('professional', author.get('email', ''))
         
         # Add location
         if author.get('location'):

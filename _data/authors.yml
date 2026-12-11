@@ -3,7 +3,7 @@
 Manuel Blanco:
   name        : "Manuel Blanco"
   uri         : "https://blancovalentin.me/"
-  email       : "manuel.blanco.valentin@gmail.com"
+  email_role  : general
   bio         : "My bio"
   avatar      : "manu.png"
 

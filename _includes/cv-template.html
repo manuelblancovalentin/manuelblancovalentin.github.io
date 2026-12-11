@@ -1,4 +1,5 @@
 {% assign cv = site.data.cv %}
+{% assign cv_email = site.email_addresses.professional %}
 
 <style>
   .archive {
@@ -24,9 +25,9 @@
     {% endif %}
     
     <div class="cv-contact">
-      {% if cv.basics.email %}
+      {% if cv_email %}
       <div class="cv-contact-item">
-        <i class="fas fa-envelope"></i> {{ cv.basics.email }}
+        <i class="fas fa-envelope"></i> {{ cv_email }}
       </div>
       {% endif %}
       

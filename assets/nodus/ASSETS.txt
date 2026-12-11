@@ -1,0 +1,25 @@
+Nodus landing-page assets
+
+Product logo, dashboard screenshot and recordings: manuelblancovalentin/nodus,
+public source commit 35dd733b2c9719e62fe981de33cd4e65b6b4f118 (MIT).
+Originals: docs/imgs/logo.png, watch.png, demo-watch.gif, demo-cli.gif.
+Recordings are actual Nodus sessions with synthetic workloads, produced by
+docs/demo/record.py. The webpage copies retain the product content; the
+recording-window chrome is cropped and GIFs are encoded as VP9 WebM
+with H.264 MP4 fallbacks. Muted recordings loop automatically while visible,
+restart when selected, and pause offscreen. Reduced-motion visitors get manual
+playback by clicking or using the keyboard, with no native playback toolbar. Neither format downloads until the demo is viewed or played manually.
+Logo proportions/artwork are unchanged; resized WebP variants preserve alpha.
+
+Fonts: Instrument Serif (regular/italic), DM Sans, JetBrains Mono.
+Obtained from the official google/fonts repository on 2026-12-10,
+Latin-subset as WOFF2 for self-hosting. SIL Open Font License texts are
+in fonts/*-OFL.txt. No external font service or Wyv runtime is used.
+
+Release/install metadata and all public links: _data/nodus.json.
+The release importer is scripts/sync_nodus_release.py. It verifies production
+PyPI and a published GitHub Release before changing installation commands,
+then imports and validates the original tagged documentation bundle.
+
+Technical authority: Nodus docs/site/HANDOFF.md and docs/overview.md.
+No source or deployment in /projects/wyv or /projects/nodus was changed.
