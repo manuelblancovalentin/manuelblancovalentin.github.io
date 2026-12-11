@@ -167,6 +167,7 @@
 .nd-footer{background:#080f1a;padding:42px 0 30px}
 .nd-footer-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:30px;border-bottom:1px solid #b6cfe01a}
 .nd-footer-top>p{font:italic 25px var(--nd-serif);color:#899eaa;letter-spacing:.1px}
+.nd-footer-top .nd-project-doi{margin-top:0}
 .nd-footer .nd-brand{font-size:24px}.nd-footer .nd-brand img{width:32px;height:32px}
 .nd-footer-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-top:24px;font-size:12px;color:#6f899c;line-height:1.8}
 .nd-footer-bottom p a{color:#a5b9c3;text-decoration:underline;text-decoration-color:#4b6370}.nd-footer-bottom>a{color:#9dafb8}

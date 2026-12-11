@@ -15,8 +15,9 @@ Import a verified release and switch the installation widget:
 python3 scripts/sync_nodus_release.py --apply
 ```
 
-The pending version in the metadata selects the first alpha. For a later release, pass its
-exact version with `--version`. Python 3.10+ and Git are sufficient; there are no Python
+The importer defaults to a pending version when one is configured, or the current verified
+release otherwise. For a later release, pass its exact version with `--version`.
+Python 3.10+ and Git are sufficient; there are no Python
 dependencies. A pending release exits 2 and leaves installation/documentation data intact.
 
 The importer checks the version-specific **production** PyPI JSON API, downloadable
@@ -35,6 +36,11 @@ Zenodo links are added only when a candidate in the released citation metadata o
 Release body resolves to a public, submitted record with the exact version and related
 GitHub Release or tagged-source URL. Rerun the importer after archival to add a DOI that was not ready when the
 package was first published. No placeholder DOI is generated.
+
+The version citation is Zenodo's actual BibTeX export, checked against the record's title,
+creators, version and DOI. The project DOI badge uses the independently verified concept DOI.
+The current documentation citation view uses these published registry metadata; the original
+tagged citation notes remain byte-for-byte in the exported bundle and at the source link.
 
 After import, build Jekyll and verify the installation widget, all three copy buttons, badge,
 documentation navigation and versioned assets in desktop/mobile layouts. The primary commands

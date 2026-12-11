@@ -15,7 +15,7 @@ layout: nodus
       <details class="nd-docs-versions"><summary>Version {{ page.nodus_version }}</summary><ul>{% for version in product.docs.versions %}<li><a href="{{ version.base | append: '/overview/' | relative_url }}"{% if version.version == page.nodus_version %} aria-current="true"{% endif %}>{{ version.version }}</a></li>{% endfor %}</ul></details>
     </div>
     {% assign primary_source = page.source | first %}
-    <article class="nd-docs-article"><h1{% if page.source.size == 1 and primary_source contains '#' %} id="{{ primary_source | split: '#' | last | escape }}"{% endif %}>{{ page.title }}</h1>{{ content }}</article>
+    <article class="nd-docs-article"><h1{% if page.source.size == 1 and primary_source contains '#' %} id="{{ primary_source | split: '#' | last | escape }}"{% endif %}>{{ page.title }}</h1>{% if page.url contains '/citation/' and page.nodus_version == product.release.version and product.zenodo %}{% include nodus-release-citation.html %}{% else %}{{ content }}{% endif %}</article>
     <footer class="nd-docs-footer"><p>Documentation for nodus {{ page.nodus_version }}.</p><div>{% for source in page.source %}<a href="{{ source }}">{% if forloop.length > 1 %}Source {{ forloop.index }}{% else %}View source{% endif %}</a>{% endfor %}<a href="{{ '/nodus/docs/latest/' | relative_url }}">Latest documentation</a></div></footer>
   </div>
 </main>

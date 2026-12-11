@@ -117,14 +117,42 @@ class CitationTests(unittest.TestCase):
     def test_doi_requires_matching_published_zenodo_record(self):
         release = {**RELEASE, "body": "Archive: https://doi.org/10.5281/zenodo.12345"}
         record = {"doi": "10.5281/zenodo.12345", "submitted": True, "metadata": {
-            "version": VERSION, "related_identifiers": [{"identifier": RELEASE["html_url"]}]}}
+            "version": VERSION, "title": "nodus", "creators": [{"name": "Blanco Valentin, Manuel"}],
+            "publication_date": "2026-12-10", "related_identifiers": [{"identifier": RELEASE["html_url"]}]}}
+        bibtex = ('@software{nodus, author = {Blanco Valentin, Manuel}, title = {nodus}, '
+                  'version = {0.2.0a2}, doi = {10.5281/zenodo.12345}, url = {https://doi.org/10.5281/zenodo.12345}}\n')
         with tempfile.TemporaryDirectory() as directory:
             for changes in ({"submitted": False}, {"doi": "10.5281/zenodo.99999"},
                             {"metadata": {"version": "0.1.1"}}, {"metadata": {"version": VERSION}}):
                 with self.subTest(changes=changes), patch.object(sync, "get_json", return_value={**record, **changes}):
                     self.assertIsNone(sync.verified_zenodo(VERSION, release, Path(directory)))
-            with patch.object(sync, "get_json", return_value=record):
+            with patch.object(sync, "get_json", return_value=record), patch.object(sync, "get_text", return_value=bibtex):
                 self.assertEqual(sync.verified_zenodo(VERSION, release, Path(directory))["doi"], record["doi"])
+
+    def test_published_bibtex_is_retained_and_doi_mismatch_is_rejected(self):
+        record = {"doi": "10.5281/zenodo.12345", "metadata": {"title": "nodus", "version": VERSION,
+                  "creators": [{"name": "Blanco Valentin, Manuel"}]}}
+        text = ('@software{nodus, author = {Blanco Valentin, Manuel}, title = {nodus}, '
+                'version = {v0.2.0a2}, doi = {10.5281/zenodo.12345}, url = {https://doi.org/10.5281/zenodo.12345}}\n')
+        with patch.object(sync, "get_text", return_value=text):
+            self.assertEqual(sync.published_bibtex(record), text)
+        with patch.object(sync, "get_text", return_value=text.replace('doi = {10.5281/zenodo.12345}', 'doi = {10.5281/zenodo.99999}')):
+            with self.assertRaisesRegex(ValueError, "BibTeX does not match"):
+                sync.published_bibtex(record)
+
+    def test_concept_doi_is_verified_separately_from_version_citation(self):
+        release = {**RELEASE, "body": "10.5281/zenodo.12345"}
+        record = {"doi": "10.5281/zenodo.12345", "conceptdoi": "10.5281/zenodo.12344", "submitted": True,
+                  "metadata": {"title": "nodus", "version": VERSION, "creators": [{"name": "Blanco Valentin, Manuel"}],
+                  "publication_date": "2026-12-10", "related_identifiers": [{"identifier": RELEASE["html_url"]}]}}
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(sync, "get_json", side_effect=[record, record]), patch.object(sync, "published_bibtex", return_value="published export"):
+                result = sync.verified_zenodo(VERSION, release, Path(directory))
+                self.assertEqual(result["doi"], "10.5281/zenodo.12345")
+                self.assertEqual(result["concept_url"], "https://doi.org/10.5281/zenodo.12344")
+                self.assertEqual(result["bibtex"], "published export")
+            with patch.object(sync, "get_json", side_effect=[record, {**record, "conceptdoi": "10.5281/zenodo.99999"}]), patch.object(sync, "published_bibtex", return_value="published export"):
+                self.assertNotIn("concept_url", sync.verified_zenodo(VERSION, release, Path(directory)))
 
 
 if __name__ == "__main__":

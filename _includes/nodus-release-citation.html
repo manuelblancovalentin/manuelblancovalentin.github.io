@@ -1,0 +1,5 @@
+{% assign product = site.data.nodus %}
+<p>Cite the release you used with its <a href="{{ product.zenodo.url }}">version DOI: {{ product.zenodo.doi }}</a>. The <a href="{{ product.zenodo.concept_url }}">project DOI: {{ product.zenodo.concept_doi }}</a> identifies nodus across versions.</p>
+<p>This citation is the published Zenodo export for {{ product.release.tag }}.</p>
+<div class="nd-codebox"><pre><code id="nd-docs-citation">{{ product.citation | escape }}</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-docs-citation" aria-label="Copy the Nodus release BibTeX citation"><svg class="nd-icon"><use href="#nd-copy"/></svg></button></div>
+<p><a href="{{ product.links.releases }}">Published GitHub Release</a> · <a href="{{ product.docs.base }}/changelog/">Release history</a></p>

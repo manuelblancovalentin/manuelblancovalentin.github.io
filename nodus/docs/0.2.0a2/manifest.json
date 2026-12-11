@@ -1,0 +1,237 @@
+{
+ "name": "nodus",
+ "version": "0.2.0a2",
+ "commit": "10b370bdc98e67bfa4c50920925d210a642ab95b",
+ "ref": "v0.2.0a2",
+ "base": "/nodus/docs/0.2.0a2",
+ "pages": [
+  {
+   "slug": "overview",
+   "title": "Overview",
+   "nav_order": 1,
+   "sources": [
+    "docs/overview.md"
+   ],
+   "sha256": "31969f2f15e7f65e67ebd95a257e9c4483d0ef872f67d328bed055ad4a7e84f3"
+  },
+  {
+   "slug": "install",
+   "title": "Install, upgrade, roll back",
+   "nav_order": 2,
+   "sources": [
+    "docs/install.md"
+   ],
+   "sha256": "5ef8428ed299700963ecec4ddc9843fe405b188f3e6da117c41fbf331cada057"
+  },
+  {
+   "slug": "quickstart",
+   "title": "Quick start",
+   "nav_order": 3,
+   "sources": [
+    "docs/quickstart.md"
+   ],
+   "sha256": "db20c3406e4b36bb2b9c186695ec520bcd68208b3365b45e295b51ab6bd1a50d"
+  },
+  {
+   "slug": "dashboard",
+   "title": "The monitor panel",
+   "nav_order": 4,
+   "sources": [
+    "README.md#The monitor panel"
+   ],
+   "sha256": "1fe59795d404cf0587c9a69ea9eb30fa4bd0a982e72c37d427570d04117fd338"
+  },
+  {
+   "slug": "jobs",
+   "title": "Jobs, names and dependencies",
+   "nav_order": 5,
+   "sources": [
+    "README.md#Referring to jobs",
+    "README.md#Conditions: jobs that start on logic",
+    "README.md#Flows: a whole graph as one job"
+   ],
+   "sha256": "b13b7d41a6fbd3a30a6bae373d3aa1d9dda6af39a5279d3f9d5ce595e984dee2"
+  },
+  {
+   "slug": "scheduling",
+   "title": "Scheduling and resources",
+   "nav_order": 6,
+   "sources": [
+    "README.md#Slots and priorities",
+    "README.md#Resources: GPUs, licences, boards, and time windows"
+   ],
+   "sha256": "257815e66a49d0e6ea35e12cccf1d3c01ccce5f014a4b19ab188cb9749184103"
+  },
+  {
+   "slug": "progress",
+   "title": "Progress and milestones",
+   "nav_order": 7,
+   "sources": [
+    "README.md#Progress and milestones"
+   ],
+   "sha256": "b35f62954e2fd013a78f706c9d0a4fc8b92a71dabda406fde1f6390e8ed3fc37"
+  },
+  {
+   "slug": "states",
+   "title": "States, failures, recovery and reruns",
+   "nav_order": 8,
+   "sources": [
+    "docs/states.md"
+   ],
+   "sha256": "bee8597295099c0485ac4d0a33eb9a2ebb075bb559ac20721716f4f46c6fe0f8"
+  },
+  {
+   "slug": "accounting",
+   "title": "Reruns and accounting",
+   "nav_order": 9,
+   "sources": [
+    "README.md#Reruns and accounting"
+   ],
+   "sha256": "e23a551e7e32c880fbed46436d880341beef371cfd5bf7b8795e39064bc083a0"
+  },
+  {
+   "slug": "observation",
+   "title": "Observing processes nodus did not start",
+   "nav_order": 10,
+   "sources": [
+    "docs/observation.md"
+   ],
+   "sha256": "1aa08b9c18fc6499a419dbb5785d57398e642d206d74fde4a8e80105bc77594c"
+  },
+  {
+   "slug": "notifications",
+   "title": "Local notifications",
+   "nav_order": 11,
+   "sources": [
+    "docs/notifications.md"
+   ],
+   "sha256": "9976f96b3c99a8d93e2c9375b2dd21a92c198338023d81a4f1f8945c6fc409e2"
+  },
+  {
+   "slug": "monitoring",
+   "title": "Read-only and blinded monitoring",
+   "nav_order": 12,
+   "sources": [
+    "README.md#Read-only and blinded monitoring"
+   ],
+   "sha256": "c5260db7cc00c461a79cd040327c739234431f18e42c2c6aa935a0a12081f6d6"
+  },
+  {
+   "slug": "how-it-works",
+   "title": "How it works",
+   "nav_order": 13,
+   "sources": [
+    "README.md#How it works (short version)"
+   ],
+   "sha256": "cdcaabfe53378734860dff1949b1da8a8732711af69f8c69c587e0fab26378c7"
+  },
+  {
+   "slug": "python",
+   "title": "Python API guide",
+   "nav_order": 14,
+   "sources": [
+    "README.md#Python API"
+   ],
+   "sha256": "8e015efa5429bd82344024e0cbb3cc0698385dcf662d0cfbf1d689d0b16151d6"
+  },
+  {
+   "slug": "cli-reference",
+   "title": "CLI reference",
+   "nav_order": 15,
+   "sources": [
+    "docs/reference/cli.md"
+   ],
+   "sha256": "d089eaecd47add0b5a01c02163285d05b0c70c52435898937ddc37dfb1779962"
+  },
+  {
+   "slug": "python-reference",
+   "title": "Python API reference",
+   "nav_order": 16,
+   "sources": [
+    "docs/reference/python.md"
+   ],
+   "sha256": "320619873e5a51e14039f8f3f1628fd54f867ac95ac19216f8a0cd42cf188621"
+  },
+  {
+   "slug": "examples",
+   "title": "Synthetic examples",
+   "nav_order": 17,
+   "sources": [
+    "docs/examples.md"
+   ],
+   "sha256": "b16df8ee7b0fb4aac57d052a876d4c9ea7ae4595726e1dce8fccffe08a8d88d2"
+  },
+  {
+   "slug": "comparison",
+   "title": "How nodus compares",
+   "nav_order": 18,
+   "sources": [
+    "docs/comparison.md"
+   ],
+   "sha256": "5d8382f2863a6eb4773225f3e494d13251570c5e5254fa7e72f87c9b713d080f"
+  },
+  {
+   "slug": "troubleshooting",
+   "title": "Troubleshooting and known limitations",
+   "nav_order": 19,
+   "sources": [
+    "docs/troubleshooting.md"
+   ],
+   "sha256": "2f3d250cee3fc22b97dbc34e8f2e7892254065a96454832f86658d35e384d708"
+  },
+  {
+   "slug": "compatibility",
+   "title": "Versions and compatibility",
+   "nav_order": 20,
+   "sources": [
+    "docs/compatibility.md"
+   ],
+   "sha256": "b6136b36ae8daef1aa335a78a03f445de5823d9d7c1ec94b6a9e0077c1548662"
+  },
+  {
+   "slug": "design",
+   "title": "Design notes",
+   "nav_order": 21,
+   "sources": [
+    "docs/design.md"
+   ],
+   "sha256": "e4642392635f6693cfa2b4b28e771e8c0925f6a5d388dcf313b26cb2b0cffd23"
+  },
+  {
+   "slug": "changelog",
+   "title": "Changelog",
+   "nav_order": 22,
+   "sources": [
+    "CHANGELOG.md"
+   ],
+   "sha256": "64e19b85c1ad51d9fe240a8fc51c68467635f4db9ec6c0b8ed9eab700fd2b85d"
+  },
+  {
+   "slug": "citation",
+   "title": "Citing nodus",
+   "nav_order": 23,
+   "sources": [
+    "docs/citation.md"
+   ],
+   "sha256": "79d757ab78039e64f34b6df4b70d296a2f2ce5b43a4b780355ae0df2465c7202"
+  }
+ ],
+ "assets": [
+  {
+   "name": "demo-cli.gif",
+   "sha256": "02ff725be4494ccfd071780094c2d816f4819e5b279a35ad48256e05e57ee411"
+  },
+  {
+   "name": "demo-watch.gif",
+   "sha256": "6af8af6449ad1e4a6658f05e5a40d3bec4d816d3c723b3b17880c231b3f010de"
+  },
+  {
+   "name": "logo.png",
+   "sha256": "3c39ff411fe2268c3e4b0cb3615d092829ec32dc51a5844cafd337a6007c7c5a"
+  },
+  {
+   "name": "watch.png",
+   "sha256": "fe4b4980cdd454f25f9eac90687fcc2d6a096af796dbea306cff06a4816efc54"
+  }
+ ]
+}

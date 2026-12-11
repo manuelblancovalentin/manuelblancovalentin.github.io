@@ -1,7 +1,7 @@
 Nodus landing-page assets
 
 Product logo, dashboard screenshot and recordings: manuelblancovalentin/nodus,
-public source commit 35dd733b2c9719e62fe981de33cd4e65b6b4f118 (MIT).
+verified release tag v0.2.0a2, commit 10b370bdc98e67bfa4c50920925d210a642ab95b (MIT).
 Originals: docs/imgs/logo.png, watch.png, demo-watch.gif, demo-cli.gif.
 Recordings are actual Nodus sessions with synthetic workloads, produced by
 docs/demo/record.py. The webpage copies retain the product content; the

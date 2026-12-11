@@ -42,6 +42,29 @@ def get_json(url: str, missing_ok: bool = False) -> dict | list | None:
         raise
 
 
+def get_text(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": "nodus-website-release-sync"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8")
+
+
+def published_bibtex(record: dict) -> str:
+    """Retain Zenodo's actual export, checking its identity against the JSON record."""
+    doi = record["doi"]
+    record_id = doi.rsplit(".", 1)[1]
+    text = get_text(f"https://zenodo.org/records/{record_id}/export/bibtex")
+    fields = dict(re.findall(r"\b(author|title|version|doi|url)\s*=\s*\{([^{}]*)\}", text, re.S))
+    metadata = record["metadata"]
+    normalize = lambda value: " ".join(value.split())
+    authors = " and ".join(creator["name"] for creator in metadata["creators"])
+    if (fields.get("doi") != doi or fields.get("url") != f"https://doi.org/{doi}" or
+        fields.get("version", "").removeprefix("v") != metadata["version"].removeprefix("v") or
+        normalize(fields.get("title", "")) != normalize(metadata["title"]) or
+        normalize(fields.get("author", "")) != normalize(authors)):
+        raise ValueError("Zenodo BibTeX does not match its published record")
+    return text
+
+
 def published_release(version: str) -> tuple[dict, dict]:
     """Use the version-specific production API and releases list, including prereleases."""
     package = get_json(f"https://pypi.org/pypi/nodus/{version}/json", missing_ok=True)
@@ -146,8 +169,18 @@ def verified_zenodo(version: str, release: dict, checkout: Path) -> dict | None:
         if (record.get("doi") == doi and record.get("submitted") is True and
             metadata.get("version", "").removeprefix("v") == version and
             release_links.intersection(links)):
-            return {"doi": doi, "url": f"https://doi.org/{doi}",
-                    "record": f"https://zenodo.org/records/{record_id}"}
+            result = {"doi": doi, "url": f"https://doi.org/{doi}",
+                "record": f"https://zenodo.org/records/{record_id}",
+                "metadata": {key: metadata[key] for key in ("title", "creators", "version", "publication_date")},
+                "bibtex": published_bibtex(record)}
+            concept = record.get("conceptdoi", "")
+            if re.fullmatch(r"10\.5281/zenodo\.\d+", concept):
+                parent = get_json(f"https://zenodo.org/api/records/{concept.rsplit('.', 1)[1]}", missing_ok=True)
+                parent_links = [item.get("identifier", "") for item in (parent or {}).get("metadata", {}).get("related_identifiers", [])]
+                if (parent and parent.get("submitted") is True and parent.get("conceptdoi") == concept and
+                    any(url.startswith((REPOSITORY + "/tree/", REPOSITORY + "/releases/tag/")) for url in parent_links)):
+                    result.update({"concept_doi": concept, "concept_url": f"https://doi.org/{concept}"})
+            return result
     return None
 
 
@@ -157,13 +190,20 @@ def release_metadata(current: dict, version: str, commit: str, package: dict,
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     updated["release"].update({"version": version, "tag": f"v{version}", "source_commit": commit,
         "published": True, "pending_version": None, "verified_on": now,
-        "note": "The rewritten nodus is available on PyPI. Use the exact alpha version shown here.",
+        "note": "This public alpha is available on PyPI. Keep the exact version pin: an unpinned install can still select legacy 0.1.1.",
         "verification": {"pypi_json": f"https://pypi.org/pypi/nodus/{version}/json",
             "github_release_id": release["id"], "published_at": release["published_at"],
             "distributions": [{"filename": file["filename"], "sha256": file["digests"]["sha256"]}
                               for file in package["urls"] if not file.get("yanked")]}})
     updated["install"]["source"] = "pypi"
     updated["install"]["default"] = "pipx"
+    help_text = {
+        "pipx": "Recommended for general CLI use. An isolated tool; jobs keep the environment you submit from.",
+        "uv": "An alternative for uv users. Installs an isolated command-line tool.",
+        "pip": "For Python API users: run inside an activated virtual environment."
+    }
+    for method in updated["install"]["methods"]:
+        method["help"] = help_text[method["id"]]
     base = manifest["base"]
     updated["docs"].update({"version": version, "base": base})
     versions = updated["docs"]["versions"]
@@ -181,7 +221,7 @@ def release_metadata(current: dict, version: str, commit: str, package: dict,
         updated["zenodo"] = zenodo
         updated["links"]["zenodo"] = zenodo["record"]
     # Version comes from the same verified metadata as the installation widget.
-    updated["citation"] = ("@software{blanco_valentin_nodus,\n"
+    updated["citation"] = zenodo["bibtex"] if zenodo else ("@software{blanco_valentin_nodus,\n"
         "  author = {Blanco Valentin, Manuel},\n"
         "  title = {nodus: a daemonless job runner and process observer for Linux},\n"
         f"  version = {{{version}}},\n  url = {{{release['html_url']}}},\n"

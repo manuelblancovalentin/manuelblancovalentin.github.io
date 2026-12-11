@@ -123,7 +123,7 @@ description: A lightweight job manager and live process monitor for shared Linux
   </section>
   <section id="get-started" class="nd-start" aria-labelledby="nd-start-title">
     <div class="nd-wrap nd-start-grid">
-      <div class="nd-start-intro"><p class="nd-eyebrow">A small tool. A useful habit.</p><h2 id="nd-start-title">Your next job<br> <em>starts here.</em></h2><p>{{ product.requirements }}<br>No root access or always-on service required.</p><span class="nd-release-label">{{ product.release.channel }} · {% unless product.release.published %}GitHub build {% endunless %}{{ product.release.version }}</span><p class="nd-release-note">{{ product.release.note }} <a href="{{ product.links.install }}">Installation details</a>{% if product.links.pypi %} · <a href="{{ product.links.pypi }}">PyPI</a>{% endif %}</p></div>
+      <div class="nd-start-intro"><p class="nd-eyebrow">A small tool. A useful habit.</p><h2 id="nd-start-title">Your next job<br> <em>starts here.</em></h2><p>{{ product.requirements }}<br>No root access or always-on service required.</p><span class="nd-release-label">{% if product.release.published %}{{ product.release.tag }} available · public alpha{% else %}{{ product.release.channel }} · GitHub build {{ product.release.version }}{% endif %}</span><p class="nd-release-note">{{ product.release.note }} <a href="{{ product.links.install }}">Installation details</a>{% if product.links.pypi %} · <a href="{{ product.links.pypi }}">PyPI</a>{% endif %}</p></div>
       <div class="nd-start-workflow">
         <div class="nd-install-heading"><h3>Install Nodus</h3><div class="nd-install-switch" role="group" aria-label="Installation method">{% for method in product.install.methods %}<button type="button" data-nd-install="{{ method.id }}" aria-pressed="{% if method.id == product.install.default %}true{% else %}false{% endif %}"{% if method.id == product.install.default %} class="is-active"{% endif %}>{{ method.label }}</button>{% endfor %}</div></div>
         {% for method in product.install.methods %}
@@ -132,7 +132,7 @@ description: A lightweight job manager and live process monitor for shared Linux
           </div>
         {% endfor %}
         <div class="nd-step-heading"><h3>Run a tiny workflow</h3><span>CLI + Python API included</span></div>
-        <div class="nd-codebox nd-workflow-code"><pre><code id="nd-quickstart"><span class="nd-code-comment"># Verify the rewrite, then name and connect two jobs</span>
+        <div class="nd-codebox nd-workflow-code"><pre><code id="nd-quickstart"><span class="nd-code-comment"># Verify the release, then name and connect two jobs</span>
 nodus --version
 nodus doctor
 nodus submit -n prep -- sh -c 'echo preparing; sleep 2; echo ready'
@@ -159,7 +159,7 @@ nodus</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-quickst
   </section>
 </main>
 <footer class="nd-footer">
-  <div class="nd-wrap"><div class="nd-footer-top"><a class="nd-brand" href="#nd-main"><img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="32" height="32"><span>nodus<span class="nd-brand-period">.</span></span></a><p>Independent work. Beautifully connected.</p></div>
+  <div class="nd-wrap"><div class="nd-footer-top"><a class="nd-brand" href="#nd-main"><img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="32" height="32"><span>nodus<span class="nd-brand-period">.</span></span></a><p>Independent work. Beautifully connected.</p>{% if product.zenodo.concept_url %}<a class="nd-release-label nd-project-doi" href="{{ product.zenodo.concept_url }}" aria-label="Nodus project DOI, all versions">DOI · {{ product.zenodo.concept_doi }}</a>{% endif %}</div>
     <div class="nd-footer-bottom"><p>Created by <a href="{{ product.links.author }}">Manuel Blanco Valentin</a> in 2023.<br>Rewritten for the work ahead. <a href="{{ product.links.license }}">MIT licensed.</a></p><details class="nd-citation"><summary>Cite Nodus</summary><div class="nd-citation-content"><div class="nd-codebox"><pre><code id="nd-citation">{{ product.citation | escape }}</code></pre><button type="button" class="nd-copy" data-nd-copy="nd-citation" aria-label="Copy the Nodus BibTeX citation"><svg class="nd-icon"><use href="#nd-copy"/></svg></button></div>{% if product.links.zenodo %}<a href="{{ product.links.zenodo }}">View the archived release on Zenodo</a>{% endif %}</div></details><a href="mailto:{% include contact-email.html %}" title="{{ site.software_support.correspondence_help | escape }}">Project correspondence</a></div>
   </div>
 </footer>
