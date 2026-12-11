@@ -114,6 +114,20 @@ class BundleTests(unittest.TestCase):
 
 
 class CitationTests(unittest.TestCase):
+    def test_concept_record_can_discover_only_the_matching_version(self):
+        release = {**RELEASE, "body": "10.5281/zenodo.12344"}
+        record = {"doi": "10.5281/zenodo.12345", "conceptdoi": "10.5281/zenodo.12344", "submitted": True,
+                  "metadata": {"title": "nodus", "version": VERSION, "creators": [{"name": "Blanco Valentin, Manuel"}],
+                  "publication_date": "2026-12-10", "related_identifiers": [{"identifier": RELEASE["html_url"]}]}}
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(sync, "get_json", return_value=record), patch.object(sync, "published_bibtex", return_value="verified export"):
+                result = sync.verified_zenodo(VERSION, release, Path(directory))
+                self.assertEqual(result["doi"], "10.5281/zenodo.12345")
+                self.assertEqual(result["record"], "https://zenodo.org/records/12345")
+            wrong = copy.deepcopy(record); wrong["metadata"]["version"] = "0.2.0a3"
+            with patch.object(sync, "get_json", return_value=wrong):
+                self.assertIsNone(sync.verified_zenodo(VERSION, release, Path(directory)))
+
     def test_doi_requires_matching_published_zenodo_record(self):
         release = {**RELEASE, "body": "Archive: https://doi.org/10.5281/zenodo.12345"}
         record = {"doi": "10.5281/zenodo.12345", "submitted": True, "metadata": {
@@ -153,6 +167,31 @@ class CitationTests(unittest.TestCase):
                 self.assertEqual(result["bibtex"], "published export")
             with patch.object(sync, "get_json", side_effect=[record, {**record, "conceptdoi": "10.5281/zenodo.99999"}]), patch.object(sync, "published_bibtex", return_value="published export"):
                 self.assertNotIn("concept_url", sync.verified_zenodo(VERSION, release, Path(directory)))
+
+
+class VersionHistoryTests(unittest.TestCase):
+    def test_new_release_preserves_previous_citation_and_generates_both_roots(self):
+        current = json.loads(sync.METADATA.read_text())
+        current['release'].update({'version': VERSION, 'tag': 'v'+VERSION, 'published': True})
+        current['docs']={'version':VERSION,'base':'/nodus/docs/'+VERSION,'versions':[{'version':VERSION,'base':'/nodus/docs/'+VERSION,'commit':COMMIT}]}
+        current['citation']='previous verified citation'
+        current['zenodo']={'doi':'10.5281/zenodo.12345'}
+        next_version='0.2.0a3'
+        package=copy.deepcopy(PACKAGE);package['info']['version']=next_version
+        release={**RELEASE,'tag_name':'v'+next_version,'html_url':sync.REPOSITORY+'/releases/tag/v'+next_version}
+        manifest={'base':'/nodus/docs/'+next_version,'pages':[{'slug':'deploy'}]}
+        updated=sync.release_metadata(current,next_version,'3'*40,package,release,manifest,None)
+        old=next(item for item in updated['docs']['versions'] if item['version']==VERSION)
+        self.assertEqual(old['citation'],'previous verified citation')
+        self.assertEqual(old['zenodo']['doi'],'10.5281/zenodo.12345')
+        self.assertEqual(updated['install']['server']['command'],'sudo pipx install --global')
+        with tempfile.TemporaryDirectory() as directory:
+            sync.write_version_roots(updated,Path(directory))
+            for version in [VERSION,next_version]:
+                text=(Path(directory)/'_pages/nodus-docs-versions'/f'{version}.html').read_text()
+                self.assertIn(f'permalink: /nodus/docs/{version}/',text)
+                self.assertIn(f'nodus_target_version: {version}',text)
+                self.assertNotIn('nodus_version:',text) # Root redirects must not appear in the page menu.
 
 
 if __name__ == "__main__":

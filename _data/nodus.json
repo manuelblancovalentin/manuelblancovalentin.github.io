@@ -4,28 +4,29 @@
   "description": "A lightweight job manager and live process monitor for shared Linux servers.",
   "release": {
     "channel": "Alpha",
-    "version": "0.2.0a2",
-    "source_commit": "10b370bdc98e67bfa4c50920925d210a642ab95b",
-    "verified_on": "2026-12-11T02:31:22+00:00",
+    "version": "0.2.0a3",
+    "source_commit": "4a4c067d867f2b05b7737bde4fce3fc15a7f6c6d",
+    "verified_on": "2026-12-11T05:21:34+00:00",
     "note": "This public alpha is available on PyPI. Keep the exact version pin: an unpinned install can still select legacy 0.1.1.",
     "published": true,
     "pending_version": null,
-    "tag": "v0.2.0a2",
+    "tag": "v0.2.0a3",
     "verification": {
-      "pypi_json": "https://pypi.org/pypi/nodus/0.2.0a2/json",
-      "github_release_id": 477552097,
-      "published_at": "2026-12-11T01:40:07Z",
+      "pypi_json": "https://pypi.org/pypi/nodus/0.2.0a3/json",
+      "github_release_id": 477700336,
+      "published_at": "2026-12-11T05:05:05Z",
       "distributions": [
         {
-          "filename": "nodus-0.2.0a2-py3-none-any.whl",
-          "sha256": "b991c73b1e0795ac3b012807b6f7b5632fe8c4642b8dd29562b91b01b5b7f4b3"
+          "filename": "nodus-0.2.0a3-py3-none-any.whl",
+          "sha256": "2fe702c18be8725a9877c44df952e308883fffca4c389d741030d144d89d1ab1"
         },
         {
-          "filename": "nodus-0.2.0a2.tar.gz",
-          "sha256": "48bc04d349f28a91920b14dc589111f12432b6012710c178d27f140734cd2c9a"
+          "filename": "nodus-0.2.0a3.tar.gz",
+          "sha256": "db44bf09cb6d36745d52ec3d02ac375a23096e86d85089edbb348a9d7867499f"
         }
       ]
-    }
+    },
+    "summary": "New in this release: server deployment guides, five bundled agent skills and CLI startup isolated from caller Python settings."
   },
   "requirements": "Linux · Python 3.10+",
   "install": {
@@ -51,23 +52,28 @@
         "github_requirement_prefix": "nodus @ ",
         "help": "For Python API users: run inside an activated virtual environment."
       }
-    ]
+    ],
+    "server": {
+      "command": "sudo pipx install --global",
+      "minimum_pipx": "1.5"
+    }
   },
   "links": {
     "github": "https://github.com/manuelblancovalentin/nodus",
     "docs": "/nodus/docs/latest/",
-    "install": "/nodus/docs/0.2.0a2/install/",
-    "cli": "/nodus/docs/0.2.0a2/cli-reference/",
-    "python": "/nodus/docs/0.2.0a2/python-reference/",
-    "examples": "/nodus/docs/0.2.0a2/examples/",
+    "install": "/nodus/docs/0.2.0a3/install/",
+    "cli": "/nodus/docs/0.2.0a3/cli-reference/",
+    "python": "/nodus/docs/0.2.0a3/python-reference/",
+    "examples": "/nodus/docs/0.2.0a3/examples/",
     "discussions": "https://github.com/manuelblancovalentin/nodus/discussions",
-    "releases": "https://github.com/manuelblancovalentin/nodus/releases/tag/v0.2.0a2",
-    "license": "https://github.com/manuelblancovalentin/nodus/blob/v0.2.0a2/LICENSE",
-    "demo_source": "https://github.com/manuelblancovalentin/nodus/blob/v0.2.0a2/docs/demo/record.py",
+    "releases": "https://github.com/manuelblancovalentin/nodus/releases/tag/v0.2.0a3",
+    "license": "https://github.com/manuelblancovalentin/nodus/blob/v0.2.0a3/LICENSE",
+    "demo_source": "https://github.com/manuelblancovalentin/nodus/blob/v0.2.0a3/docs/demo/record.py",
     "author": "https://www.blancovalentin.me/",
-    "accounting": "/nodus/docs/0.2.0a2/how-it-works/",
-    "pypi": "https://pypi.org/project/nodus/0.2.0a2/",
-    "zenodo": "https://zenodo.org/records/25075853"
+    "accounting": "/nodus/docs/0.2.0a3/how-it-works/",
+    "pypi": "https://pypi.org/project/nodus/0.2.0a3/",
+    "zenodo": "https://zenodo.org/records/25079155",
+    "deploy": "/nodus/docs/0.2.0a3/deploy/"
   },
   "demo": {
     "dashboard": {
@@ -81,22 +87,73 @@
       "poster": "/assets/nodus/media/cli.webp"
     }
   },
-  "citation": "@software{blanco_valentin_2026_25075853,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a2},\n  doi          = {10.5281/zenodo.25075853},\n  url          = {https://doi.org/10.5281/zenodo.25075853},\n}",
+  "citation": "@software{blanco_valentin_2026_25079155,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a3},\n  doi          = {10.5281/zenodo.25079155},\n  url          = {https://doi.org/10.5281/zenodo.25079155},\n}",
   "docs": {
-    "version": "0.2.0a2",
-    "base": "/nodus/docs/0.2.0a2",
+    "version": "0.2.0a3",
+    "base": "/nodus/docs/0.2.0a3",
     "versions": [
+      {
+        "version": "0.2.0a3",
+        "base": "/nodus/docs/0.2.0a3",
+        "commit": "4a4c067d867f2b05b7737bde4fce3fc15a7f6c6d",
+        "tag": "v0.2.0a3",
+        "release_url": "https://github.com/manuelblancovalentin/nodus/releases/tag/v0.2.0a3",
+        "citation": "@software{blanco_valentin_2026_25079155,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a3},\n  doi          = {10.5281/zenodo.25079155},\n  url          = {https://doi.org/10.5281/zenodo.25079155},\n}",
+        "zenodo": {
+          "doi": "10.5281/zenodo.25079155",
+          "url": "https://doi.org/10.5281/zenodo.25079155",
+          "record": "https://zenodo.org/records/25079155",
+          "metadata": {
+            "title": "nodus: a daemonless job runner and process observer for Linux",
+            "creators": [
+              {
+                "name": "Blanco Valentin, Manuel",
+                "affiliation": "Northwestern University",
+                "orcid": "0000-0002-5298-6225"
+              }
+            ],
+            "version": "v0.2.0a3",
+            "publication_date": "2026-12-11"
+          },
+          "bibtex": "@software{blanco_valentin_2026_25079155,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a3},\n  doi          = {10.5281/zenodo.25079155},\n  url          = {https://doi.org/10.5281/zenodo.25079155},\n}",
+          "concept_doi": "10.5281/zenodo.25075852",
+          "concept_url": "https://doi.org/10.5281/zenodo.25075852"
+        }
+      },
       {
         "version": "0.2.0a2",
         "base": "/nodus/docs/0.2.0a2",
-        "commit": "10b370bdc98e67bfa4c50920925d210a642ab95b"
+        "commit": "10b370bdc98e67bfa4c50920925d210a642ab95b",
+        "tag": "v0.2.0a2",
+        "release_url": "https://github.com/manuelblancovalentin/nodus/releases/tag/v0.2.0a2",
+        "citation": "@software{blanco_valentin_2026_25075853,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a2},\n  doi          = {10.5281/zenodo.25075853},\n  url          = {https://doi.org/10.5281/zenodo.25075853},\n}",
+        "zenodo": {
+          "doi": "10.5281/zenodo.25075853",
+          "url": "https://doi.org/10.5281/zenodo.25075853",
+          "record": "https://zenodo.org/records/25075853",
+          "metadata": {
+            "title": "nodus: a daemonless job runner and process observer for Linux",
+            "creators": [
+              {
+                "name": "Blanco Valentin, Manuel",
+                "affiliation": "Northwestern University",
+                "orcid": "0000-0002-5298-6225"
+              }
+            ],
+            "version": "v0.2.0a2",
+            "publication_date": "2026-12-11"
+          },
+          "bibtex": "@software{blanco_valentin_2026_25075853,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a2},\n  doi          = {10.5281/zenodo.25075853},\n  url          = {https://doi.org/10.5281/zenodo.25075853},\n}",
+          "concept_doi": "10.5281/zenodo.25075852",
+          "concept_url": "https://doi.org/10.5281/zenodo.25075852"
+        }
       }
     ]
   },
   "zenodo": {
-    "doi": "10.5281/zenodo.25075853",
-    "url": "https://doi.org/10.5281/zenodo.25075853",
-    "record": "https://zenodo.org/records/25075853",
+    "doi": "10.5281/zenodo.25079155",
+    "url": "https://doi.org/10.5281/zenodo.25079155",
+    "record": "https://zenodo.org/records/25079155",
     "metadata": {
       "title": "nodus: a daemonless job runner and process observer for Linux",
       "creators": [
@@ -106,10 +163,10 @@
           "orcid": "0000-0002-5298-6225"
         }
       ],
-      "version": "v0.2.0a2",
+      "version": "v0.2.0a3",
       "publication_date": "2026-12-11"
     },
-    "bibtex": "@software{blanco_valentin_2026_25075853,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a2},\n  doi          = {10.5281/zenodo.25075853},\n  url          = {https://doi.org/10.5281/zenodo.25075853},\n}",
+    "bibtex": "@software{blanco_valentin_2026_25079155,\n  author       = {Blanco Valentin, Manuel},\n  title        = {nodus: a daemonless job runner and process\n                   observer for Linux\n                  },\n  month        = dec,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v0.2.0a3},\n  doi          = {10.5281/zenodo.25079155},\n  url          = {https://doi.org/10.5281/zenodo.25079155},\n}",
     "concept_doi": "10.5281/zenodo.25075852",
     "concept_url": "https://doi.org/10.5281/zenodo.25075852"
   }

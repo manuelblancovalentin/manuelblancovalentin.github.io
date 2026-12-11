@@ -2,6 +2,7 @@
 layout: nodus
 ---
 {% assign product = site.data.nodus %}
+{% assign citation_release = product.docs.versions | where: 'version', page.nodus_version | first %}
 <header class="nd-nav"><div class="nd-wrap nd-nav-inner">
   <a class="nd-brand" href="{{ '/nodus/' | relative_url }}"><img src="{{ '/assets/nodus/media/logo-96.webp' | relative_url }}" alt="" width="36" height="36"><span>nodus<span class="nd-brand-period">.</span></span></a>
   <span class="nd-docs-heading">Documentation · {{ page.nodus_version }}</span>
@@ -15,7 +16,7 @@ layout: nodus
       <details class="nd-docs-versions"><summary>Version {{ page.nodus_version }}</summary><ul>{% for version in product.docs.versions %}<li><a href="{{ version.base | append: '/overview/' | relative_url }}"{% if version.version == page.nodus_version %} aria-current="true"{% endif %}>{{ version.version }}</a></li>{% endfor %}</ul></details>
     </div>
     {% assign primary_source = page.source | first %}
-    <article class="nd-docs-article"><h1{% if page.source.size == 1 and primary_source contains '#' %} id="{{ primary_source | split: '#' | last | escape }}"{% endif %}>{{ page.title }}</h1>{% if page.url contains '/citation/' and page.nodus_version == product.release.version and product.zenodo %}{% include nodus-release-citation.html %}{% else %}{{ content }}{% endif %}</article>
+    <article class="nd-docs-article"><h1{% if page.source.size == 1 and primary_source contains '#' %} id="{{ primary_source | split: '#' | last | escape }}"{% endif %}>{{ page.title }}</h1>{% if page.url contains '/citation/' and citation_release.zenodo %}{% include nodus-release-citation.html release=citation_release %}{% else %}{{ content }}{% endif %}</article>
     <footer class="nd-docs-footer"><p>Documentation for nodus {{ page.nodus_version }}.</p><div>{% for source in page.source %}<a href="{{ source }}">{% if forloop.length > 1 %}Source {{ forloop.index }}{% else %}View source{% endif %}</a>{% endfor %}<a href="{{ '/nodus/docs/latest/' | relative_url }}">Latest documentation</a></div></footer>
   </div>
 </main>

@@ -32,6 +32,10 @@ bundles are immutable. Jekyll applies the documentation layout through a scoped 
 generated Markdown is never edited. `/nodus/docs/latest/` and `/nodus/docs/` redirect to the
 current verified overview. Older version URLs remain available.
 
+Each documentation version also gets a root redirect to its own overview, generated under
+`_pages/nodus-docs-versions/` so the exported bundle stays immutable. Verified citations are
+snapshotted per version in the same metadata file; archived citation pages keep their own DOI.
+
 Zenodo links are added only when a candidate in the released citation metadata or GitHub
 Release body resolves to a public, submitted record with the exact version and related
 GitHub Release or tagged-source URL. Rerun the importer after archival to add a DOI that was not ready when the
@@ -41,6 +45,8 @@ The version citation is Zenodo's actual BibTeX export, checked against the recor
 creators, version and DOI. The project DOI badge uses the independently verified concept DOI.
 The current documentation citation view uses these published registry metadata; the original
 tagged citation notes remain byte-for-byte in the exported bundle and at the source link.
+The importer may discover a new version DOI through the published concept record, but only
+after verifying the exact version and tagged repository relationship.
 
 After import, build Jekyll and verify the installation widget, all three copy buttons, badge,
 documentation navigation and versioned assets in desktop/mobile layouts. The primary commands

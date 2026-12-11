@@ -1,0 +1,246 @@
+{
+ "name": "nodus",
+ "version": "0.2.0a3",
+ "commit": "4a4c067d867f2b05b7737bde4fce3fc15a7f6c6d",
+ "ref": "v0.2.0a3",
+ "base": "/nodus/docs/0.2.0a3",
+ "pages": [
+  {
+   "slug": "overview",
+   "title": "Overview",
+   "nav_order": 1,
+   "sources": [
+    "docs/overview.md"
+   ],
+   "sha256": "a4f78e00c8fd5e6f0e48ca26a61ca14f81e59ac005a8785d17de39a2bcb985fe"
+  },
+  {
+   "slug": "install",
+   "title": "Install, upgrade, roll back",
+   "nav_order": 2,
+   "sources": [
+    "docs/install.md"
+   ],
+   "sha256": "8b2c716ba78e953c359ca7c16dfa9c545d0f55ddd0eb87a1e044719c5755b1c8"
+  },
+  {
+   "slug": "deploy",
+   "title": "Managed multi-user servers",
+   "nav_order": 3,
+   "sources": [
+    "docs/deploy.md"
+   ],
+   "sha256": "2ad66eb704bcf626d6bbff5b2e00fe949d044bd78e72abee7b4d3e0583f4304b"
+  },
+  {
+   "slug": "quickstart",
+   "title": "Quick start",
+   "nav_order": 4,
+   "sources": [
+    "docs/quickstart.md"
+   ],
+   "sha256": "0a35ad87de8f132504d1d6af5e4f51251d272ddd2cd2b1853eadcdd1a88ce9fa"
+  },
+  {
+   "slug": "dashboard",
+   "title": "The monitor panel",
+   "nav_order": 5,
+   "sources": [
+    "README.md#The monitor panel"
+   ],
+   "sha256": "459d5e5a2ac7a115f0f5c94551dd8b6dd4d2c557336f302d17455d954cefce8e"
+  },
+  {
+   "slug": "jobs",
+   "title": "Jobs, names and dependencies",
+   "nav_order": 6,
+   "sources": [
+    "README.md#Referring to jobs",
+    "README.md#Conditions: jobs that start on logic",
+    "README.md#Flows: a whole graph as one job"
+   ],
+   "sha256": "073055088cfe0e50c2f7336ee7b93014bf8e678fa6562826aa19a849335e4a76"
+  },
+  {
+   "slug": "scheduling",
+   "title": "Scheduling and resources",
+   "nav_order": 7,
+   "sources": [
+    "README.md#Slots and priorities",
+    "README.md#Resources: GPUs, licences, boards, and time windows"
+   ],
+   "sha256": "55a2315ed6452e2f67591827ad70007b5be2d3662637622a658f118edf9b8920"
+  },
+  {
+   "slug": "progress",
+   "title": "Progress and milestones",
+   "nav_order": 8,
+   "sources": [
+    "README.md#Progress and milestones"
+   ],
+   "sha256": "3dc892a59e9989c5b0edfb0b78c9c65d380dea16d0bae0f6efca8eb27e8edbf6"
+  },
+  {
+   "slug": "states",
+   "title": "States, failures, recovery and reruns",
+   "nav_order": 9,
+   "sources": [
+    "docs/states.md"
+   ],
+   "sha256": "213936d7e7cf1286e8814d6fd704f2060da3b7a236b3781108930d3e1c0a09e7"
+  },
+  {
+   "slug": "accounting",
+   "title": "Reruns and accounting",
+   "nav_order": 10,
+   "sources": [
+    "README.md#Reruns and accounting"
+   ],
+   "sha256": "abd48c7cf9bbdc66f2484498b144e0558474d4e1c1526b22c43b128f35939307"
+  },
+  {
+   "slug": "observation",
+   "title": "Observing processes nodus did not start",
+   "nav_order": 11,
+   "sources": [
+    "docs/observation.md"
+   ],
+   "sha256": "79aed0de11edd8cb2316253bcc97a2ad679702b46649a21712c46a4d6f70fdfe"
+  },
+  {
+   "slug": "notifications",
+   "title": "Local notifications",
+   "nav_order": 12,
+   "sources": [
+    "docs/notifications.md"
+   ],
+   "sha256": "e17ef60cd11eddfc54e856800a5553e1e23c3227f2399b4c9c9235606e020850"
+  },
+  {
+   "slug": "monitoring",
+   "title": "Read-only and blinded monitoring",
+   "nav_order": 13,
+   "sources": [
+    "README.md#Read-only and blinded monitoring"
+   ],
+   "sha256": "42e9f2999eb9a08dc8f1a6160431d42a00caf885acb761309990a9d5a891d99b"
+  },
+  {
+   "slug": "how-it-works",
+   "title": "How it works",
+   "nav_order": 14,
+   "sources": [
+    "README.md#How it works (short version)"
+   ],
+   "sha256": "f3315cd08f47cab6879464b2d795ffc8f53a71c68a2f25d008ff7363ce175c68"
+  },
+  {
+   "slug": "python",
+   "title": "Python API guide",
+   "nav_order": 15,
+   "sources": [
+    "README.md#Python API"
+   ],
+   "sha256": "961ba9305581da39ec493a82aa2cad1fe3c60e4e2625906f4b464203dcb71e82"
+  },
+  {
+   "slug": "cli-reference",
+   "title": "CLI reference",
+   "nav_order": 16,
+   "sources": [
+    "docs/reference/cli.md"
+   ],
+   "sha256": "163903ee7679c133eacacfb25f34725987aa489c5e762fa2f1a23ee825010fd5"
+  },
+  {
+   "slug": "python-reference",
+   "title": "Python API reference",
+   "nav_order": 17,
+   "sources": [
+    "docs/reference/python.md"
+   ],
+   "sha256": "5d0757493ee8da69b884cac64352045fbf10dfbf0a5059a3a0407e905d5b7885"
+  },
+  {
+   "slug": "examples",
+   "title": "Synthetic examples",
+   "nav_order": 18,
+   "sources": [
+    "docs/examples.md"
+   ],
+   "sha256": "95bbde0832182e9699960c1e18290016ea99298962cbc74db7f5e37c49500d44"
+  },
+  {
+   "slug": "comparison",
+   "title": "How nodus compares",
+   "nav_order": 19,
+   "sources": [
+    "docs/comparison.md"
+   ],
+   "sha256": "ce9c15909d857d507692fd9a8bd2766aef0742fab134e62d061dba86dfbce954"
+  },
+  {
+   "slug": "troubleshooting",
+   "title": "Troubleshooting and known limitations",
+   "nav_order": 20,
+   "sources": [
+    "docs/troubleshooting.md"
+   ],
+   "sha256": "88f1e5e57574978fde3ea4bdedcb383757c6d091d444a80d73b75e416257694d"
+  },
+  {
+   "slug": "compatibility",
+   "title": "Versions and compatibility",
+   "nav_order": 21,
+   "sources": [
+    "docs/compatibility.md"
+   ],
+   "sha256": "2c34d91ce3f8a8adc4270a4a439fd9a15e12ea15edc14de4c342749d19a96a76"
+  },
+  {
+   "slug": "design",
+   "title": "Design notes",
+   "nav_order": 22,
+   "sources": [
+    "docs/design.md"
+   ],
+   "sha256": "8dab660efc4001da6c71eec741f7cf725999116d4fc48d735922ce373dc0fd13"
+  },
+  {
+   "slug": "changelog",
+   "title": "Changelog",
+   "nav_order": 23,
+   "sources": [
+    "CHANGELOG.md"
+   ],
+   "sha256": "14d0b3d7b5a16df7e3be317b4658c8cedd14ba94538ef0d0f051e773b0e7aa46"
+  },
+  {
+   "slug": "citation",
+   "title": "Citing nodus",
+   "nav_order": 24,
+   "sources": [
+    "docs/citation.md"
+   ],
+   "sha256": "5917c669707dac22cdf752ca0869b7e6c6eaf160fdd320c025975fcd56412524"
+  }
+ ],
+ "assets": [
+  {
+   "name": "demo-cli.gif",
+   "sha256": "02ff725be4494ccfd071780094c2d816f4819e5b279a35ad48256e05e57ee411"
+  },
+  {
+   "name": "demo-watch.gif",
+   "sha256": "6af8af6449ad1e4a6658f05e5a40d3bec4d816d3c723b3b17880c231b3f010de"
+  },
+  {
+   "name": "logo.png",
+   "sha256": "3c39ff411fe2268c3e4b0cb3615d092829ec32dc51a5844cafd337a6007c7c5a"
+  },
+  {
+   "name": "watch.png",
+   "sha256": "fe4b4980cdd454f25f9eac90687fcc2d6a096af796dbea306cff06a4816efc54"
+  }
+ ]
+}

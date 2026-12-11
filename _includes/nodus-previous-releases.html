@@ -1,0 +1,3 @@
+{% for previous in site.data.nodus.docs.versions %}{% unless previous.version == site.data.nodus.release.version %}{% if previous.zenodo.url %}
+<p>Previous release: <a href="{{ previous.zenodo.url }}">{{ previous.version }} · {{ previous.zenodo.doi }}</a> · <a href="{{ previous.base }}/">Documentation</a></p>
+{% endif %}{% endunless %}{% endfor %}

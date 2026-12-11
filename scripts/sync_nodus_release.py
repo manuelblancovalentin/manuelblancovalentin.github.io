@@ -164,11 +164,15 @@ def verified_zenodo(version: str, release: dict, checkout: Path) -> dict | None:
         metadata = record.get("metadata", {})
         links = [item.get("identifier", "").rstrip("/")
                  for item in metadata.get("related_identifiers", [])]
-        doi = f"10.5281/zenodo.{record_id}"
+        candidate_doi = f"10.5281/zenodo.{record_id}"
+        doi = record.get("doi", "")
+        identity_matches = doi == candidate_doi or (
+            record.get("conceptdoi") == candidate_doi and re.fullmatch(r"10\.5281/zenodo\.\d+", doi))
         release_links = {release["html_url"], f"{REPOSITORY}/tree/v{version}"}
-        if (record.get("doi") == doi and record.get("submitted") is True and
+        if (identity_matches and record.get("submitted") is True and
             metadata.get("version", "").removeprefix("v") == version and
             release_links.intersection(links)):
+            record_id = doi.rsplit(".", 1)[1]
             result = {"doi": doi, "url": f"https://doi.org/{doi}",
                 "record": f"https://zenodo.org/records/{record_id}",
                 "metadata": {key: metadata[key] for key in ("title", "creators", "version", "publication_date")},
@@ -187,6 +191,13 @@ def verified_zenodo(version: str, release: dict, checkout: Path) -> dict | None:
 def release_metadata(current: dict, version: str, commit: str, package: dict,
                      release: dict, manifest: dict, zenodo: dict | None) -> dict:
     updated = copy.deepcopy(current)
+    # Keep published citation snapshots with their documentation version.
+    for previous in updated["docs"]["versions"]:
+        if previous["version"] == current["release"]["version"] and current["release"].get("published"):
+            previous.update({"tag": current["release"]["tag"], "release_url": current["links"]["releases"],
+                             "citation": current["citation"], "zenodo": copy.deepcopy(current.get("zenodo"))})
+    if version != current["release"]["version"]:
+        updated["release"].pop("summary", None)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     updated["release"].update({"version": version, "tag": f"v{version}", "source_commit": commit,
         "published": True, "pending_version": None, "verified_on": now,
@@ -227,7 +238,30 @@ def release_metadata(current: dict, version: str, commit: str, package: dict,
         f"  version = {{{version}}},\n  url = {{{release['html_url']}}},\n"
         + (f"  doi = {{{zenodo['doi']}}},\n" if zenodo else "")
         + f"  year = {{{release['published_at'][:4]}}}\n" + "}\n")
+    for item in versions:
+        if item["version"] == version:
+            item.update({"tag": f"v{version}", "release_url": release["html_url"],
+                         "citation": updated["citation"], "zenodo": copy.deepcopy(zenodo)})
+    if any(page["slug"] == "deploy" for page in manifest.get("pages", [])):
+        updated["links"]["deploy"] = f"{base}/deploy/"
+        updated["install"]["server"] = {"command": "sudo pipx install --global", "minimum_pipx": "1.5"}
+    else:
+        updated["links"].pop("deploy", None)
+        updated["install"].pop("server", None)
     return updated
+
+
+def write_version_roots(metadata: dict, root: Path = ROOT) -> None:
+    """Redirect each version root without adding files to immutable exported bundles."""
+    redirects = root / "_pages/nodus-docs-versions"
+    redirects.mkdir(parents=True, exist_ok=True)
+    for entry in metadata["docs"]["versions"]:
+        version = entry["version"]
+        if not re.fullmatch(r"\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?", version):
+            raise ValueError("Unsafe documentation redirect version")
+        text = ('---\nlayout: nodus_docs_redirect\ntitle: Nodus documentation\n'
+                f'permalink: {entry["base"]}/\nnodus_target_version: {version}\n---\n')
+        (redirects / f"{version}.html").write_text(text)
 
 
 def run_git(checkout: Path, *arguments: str) -> str:
@@ -277,6 +311,7 @@ def sync(version: str, apply: bool) -> None:
                 staged.rename(target)
         metadata_staging = METADATA.with_suffix(".json.tmp")
         metadata_staging.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n")
+        write_version_roots(updated)
         metadata_staging.replace(METADATA)
     print(f"Imported {len(manifest['pages'])} original documentation pages for {tag}; all hashes verified.")
     print("Installation widget now selects the pinned PyPI distribution, with pipx as default.")
